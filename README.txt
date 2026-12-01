@@ -13,12 +13,15 @@ Páginas criadas:
 - agendamento.html  : formulário de agendamento com filtro de exames (acessível)
 - parceiros.html    : hospitais, clínicas e consultórios parceiros
 - emconstrucao.html : aviso de site em construção (destino do botão ENTRAR)
+- mensagem-enviada.html : confirmação exibida depois de enviar o formulário de contato (noindex)
+- 404.html          : página exibida pelo GitHub Pages quando o endereço não existe (noindex)
 
 Outros arquivos:
 - estilo.css          : estilos de todas as páginas
 - menu.js             : menu recolhível para celular
 - app-exames.svg      : imagem ilustrativa do app
 - images/fundo_1.png  : imagem do destaque da home page
+- pdf/saudeemdia_wireframes_sequencia.pdf : wireframes do projeto (link no rodapé, em "Desenvolvido por")
 
 O que já foi feito:
 - Estrutura semântica (header, nav, main, section, footer) em todas as páginas
@@ -33,7 +36,9 @@ O que já foi feito:
 - Agendamento com filtro de exames que mantém os itens já selecionados
 - Agendamento com resumo dos exames escolhidos, data mínima e período
 - Parceiros em lista simples, organizada em três colunas
-- Rodapé com links das redes sociais e novo texto de créditos
+- Rodapé com links das redes sociais e novo texto de créditos (créditos levam ao PDF dos wireframes)
+- Sombra leve em botões e caixas, com painel de edição no topo do estilo.css (seção 1B)
+- Cabeçalho e rodapé organizados em telas de até 1500px (ex.: notebooks de 1440px)
 - Um título h1 por página, sem pular níveis de título
 - Foco visível ao navegar pelo teclado (:focus-visible)
 - Ícones decorativos ocultos do leitor de tela; imagens com texto alternativo

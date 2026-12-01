@@ -3,6 +3,7 @@
 
    Tive que montar esse índice, de forma bem didática, pra gente não se perder
    1. PAINEL DE CORES (também serve de identidade visual para a nossa marca)
+   1B. PAINEL DE SOMBRA (sombra leve e difusa de botões e caixas)
    2. Base
    3. Cabeçalho e menu
    4. Botões
@@ -70,6 +71,39 @@
   --fonte: "Nunito", "Varela Round", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 
+
+/* =====================================================================
+   1B. PAINEL DE SOMBRA   <<< EDITE AQUI >>>
+   Sombra leve e difusa usada em botões, cartões, caixas e campos.
+   Mude os valores abaixo e a sombra muda no site inteiro.
+
+   COMO AJUSTAR (a forma mais rápida):
+   - Sombra mais forte ........ aumente --sombra-opacidade (ex.: 0.20)
+   - Sombra mais suave ........ diminua --sombra-opacidade (ex.: 0.08)
+   - Sombra mais espalhada .... aumente --sombra-desfoque (ex.: 24px)
+   - Sombra mais "para baixo" . aumente --sombra-y (ex.: 8px)
+   - SEM sombra no site todo .. coloque --sombra-opacidade: 0;
+
+   Para tirar a sombra de um grupo só, troque o valor por none
+   nas três linhas "por grupo" no fim deste painel.
+   ===================================================================== */
+:root {
+  --sombra-x:            0px;     /* deslocamento horizontal (+ direita, - esquerda) */
+  --sombra-y:            4px;     /* deslocamento vertical (+ para baixo) */
+  --sombra-desfoque:     16px;    /* quanto a sombra se espalha e esmaece */
+  --sombra-espalhamento: 0px;     /* aumenta (+) ou encolhe (-) o tamanho da sombra */
+  --sombra-cor:          0, 0, 0; /* cor em RGB: 0, 0, 0 = preto */
+  --sombra-opacidade:    0.12;    /* força: 0 = invisível, 1 = totalmente escura */
+
+  /* Sombra montada com os valores acima (não precisa mexer) */
+  --sombra: var(--sombra-x) var(--sombra-y) var(--sombra-desfoque) var(--sombra-espalhamento)
+            rgba(var(--sombra-cor), var(--sombra-opacidade));
+
+  /* Por grupo: deixe var(--sombra) para usar a sombra acima, ou none para desligar */
+  --sombra-botoes:       var(--sombra);  /* botões (inclui CRIAR PERFIL, ENTRAR e MENU) */
+  --sombra-caixas:       var(--sombra);  /* cartões, caixa de revisão/confirmação, grupos, resumo */
+  --sombra-campos:       var(--sombra);  /* campos de texto e áreas de mensagem */
+}
 
 /* =====================================================================
    2. BASE
@@ -154,13 +188,15 @@ ul, ol { list-style: none; }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 4px clamp(14px, 1.7vw, 24px);
 }
 
 .nav-links a {
   padding: 4px 0;
   border-bottom: 2px solid transparent;
+  font-size: 0.9375rem;  /* 15px: tamanho dos links do menu */
   font-weight: 600;
+  white-space: nowrap;
   text-transform: uppercase;
   transition: border-color 0.2s;
 }
@@ -170,7 +206,22 @@ ul, ol { list-style: none; }
 .nav-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 28px;
+  gap: 12px 16px;
+}
+
+/* Botões do cabeçalho (CRIAR PERFIL e ENTRAR): menores que os botões do conteúdo */
+.header .btn {
+  display: inline-flex;
+  align-items: center;       /* centraliza o texto na vertical */
+  justify-content: center;   /* centraliza o texto na horizontal */
+  text-align: center;
+  /* horizontal: o padding esquerdo ganha 0.03em para compensar o espaço que o
+     letter-spacing deixa depois da última letra */
+  /* vertical: letras maiúsculas não têm "perna" embaixo, então parecem altas demais.
+     0.09em (cerca de 1,5px) de padding a mais em cima e a menos embaixo desce o texto ao centro */
+  padding: calc(8px + 0.09em) 18px calc(8px - 0.09em) calc(18px + 0.03em);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
 }
 
 /* Botão MENU (aparece só no celular, com JavaScript ativo) */
@@ -203,6 +254,7 @@ ul, ol { list-style: none; }
   border-radius: 10px;
   font: 800 1.125rem/1.6 var(--fonte);
   letter-spacing: 0.04em;
+  box-shadow: var(--sombra-botoes);
   cursor: pointer;
   transition: filter 0.2s;
 }
@@ -342,6 +394,7 @@ ul, ol { list-style: none; }
   border: 3px solid var(--cor-caixa-borda);
   border-radius: 14px;
   color: var(--cor-caixa-texto);
+  box-shadow: var(--sombra-caixas);
 }
 
 .secao .cartao h3 {
@@ -457,6 +510,7 @@ ul, ol { list-style: none; }
   border: 1px solid var(--cor-campo-borda);
   border-radius: 10px;
   font: inherit;
+  box-shadow: var(--sombra-campos);
 }
 .formulario textarea { min-height: 140px; resize: vertical; }
 .formulario input[type="date"] { max-width: 260px; }
@@ -467,6 +521,7 @@ ul, ol { list-style: none; }
   padding: 16px 20px 20px;
   border: 2px solid var(--cor-campo-borda);
   border-radius: 12px;
+  box-shadow: var(--sombra-caixas);
 }
 
 .opcao {
@@ -500,6 +555,7 @@ ul, ol { list-style: none; }
   border-left: 4px solid var(--cor-marcacao);
   border-radius: 0 10px 10px 0;
   background: var(--cor-resumo-fundo);
+  box-shadow: var(--sombra-caixas);
 }
 
 #lista-exames .dica { margin: 0 0 8px; }
@@ -538,7 +594,9 @@ ul, ol { list-style: none; }
   background: var(--cor-campo-fundo);
   border: 2px solid var(--cor-campo-borda);
   border-radius: 14px;
+  box-shadow: var(--sombra-caixas);
 }
+.revisao h1:focus,
 .revisao h2:focus { outline: none; }
 .revisao .btn-secundario { padding: 14px 26px; font-size: 1.125rem; }  /* mesmo tamanho do botão principal */
 
@@ -583,6 +641,14 @@ ul, ol { list-style: none; }
 
 .creditos { font-weight: 600; text-align: right; }
 
+/* Link dos créditos: sublinhado para ser reconhecido como link (não depender só da cor) */
+.creditos a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s;
+}
+.creditos a:hover { opacity: 0.8; }
+
 
 /* =====================================================================
    10. TELAS MENORES
@@ -591,6 +657,19 @@ ul, ol { list-style: none; }
 /* Até 1500px: menu em linha própria, abaixo do logo e dos botões */
 @media (max-width: 1500px) {
   .nav { order: 3; flex-basis: 100%; }
+}
+
+/* De 721px a 1500px (inclui notebooks de 1440px): rodapé organizado em duas linhas,
+   redes sociais em cima e créditos embaixo, ambos centralizados */
+@media (min-width: 721px) and (max-width: 1500px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .social { justify-content: center; }
+  .creditos { text-align: center; }
 }
 
 /* Até 1023px: imagem do destaque em cima e texto embaixo, sobre o fundo claro */

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=2">
+  <link rel="stylesheet" href="estilo.css?v=4">
   <script src="menu.js" defer></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
     <h1>Contato e pré-cadastro</h1>
     <p class="texto-largo">Conte um pouco sobre você e sobre o que procura. Os campos com asterisco (*) são obrigatórios.</p>
 
-    <form class="formulario" action="#" method="post">
+    <form class="formulario" id="form-contato" action="#" method="post">
 
       <div class="campo">
         <label for="nome">Nome completo *</label>
@@ -164,8 +164,22 @@
     </li>
   </ul>
 
-  <p class="creditos">© 2026 Saúde em Dia: “Prevenir, diagnosticar e cuidar.” — Desenvolvido por Mariane Goch &amp; Carlos Morevi</p>
+  <p class="creditos">© 2026 Saúde em Dia: “Prevenir, diagnosticar e cuidar.” — <a href="pdf/saudeemdia_wireframes_sequencia.pdf" target="_blank" rel="noopener">Desenvolvido por Mariane Goch &amp; Carlos Morevi<span class="sr-only"> (abre o PDF dos wireframes do projeto, em nova aba)</span></a></p>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('form-contato');
+  form.addEventListener('submit', function (e) {
+    // O navegador só chega aqui se os campos obrigatórios estiverem válidos
+    e.preventDefault();
+    // Protótipo: ainda não há servidor. Quando houver, envie os dados aqui,
+    // por exemplo com fetch(form.action, { method: 'POST', body: new FormData(form) }).
+    try { sessionStorage.setItem('contatoEmail', document.getElementById('email').value.trim()); } catch (err) {}
+    window.location.href = 'mensagem-enviada.html';
+  });
+})();
+</script>
 
 </body>
 </html>
