@@ -102,7 +102,7 @@
   /* Por grupo: deixe var(--sombra) para usar a sombra acima, ou none para desligar */
   --sombra-botoes:       var(--sombra);  /* botões (inclui CRIAR PERFIL, ENTRAR e MENU) */
   --sombra-caixas:       var(--sombra);  /* cartões, caixa de revisão/confirmação, grupos, resumo */
-  --sombra-campos:       var(--sombra);  /* campos de texto e áreas de mensagem */
+  --sombra-campos:       none;  /* campos de texto e áreas de mensagem */
 }
 
 /* =====================================================================
