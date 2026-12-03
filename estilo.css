@@ -89,11 +89,11 @@
    ===================================================================== */
 :root {
   --sombra-x:            0px;     /* deslocamento horizontal (+ direita, - esquerda) */
-  --sombra-y:            4px;     /* deslocamento vertical (+ para baixo) */
-  --sombra-desfoque:     16px;    /* quanto a sombra se espalha e esmaece */
+  --sombra-y:            8px;     /* deslocamento vertical (+ para baixo) */
+  --sombra-desfoque:     24px;    /* quanto a sombra se espalha e esmaece */
   --sombra-espalhamento: 0px;     /* aumenta (+) ou encolhe (-) o tamanho da sombra */
   --sombra-cor:          0, 0, 0; /* cor em RGB: 0, 0, 0 = preto */
-  --sombra-opacidade:    0.12;    /* força: 0 = invisível, 1 = totalmente escura */
+  --sombra-opacidade:    0.30;    /* força: 0 = invisível, 1 = totalmente escura */
 
   /* Sombra montada com os valores acima (não precisa mexer) */
   --sombra: var(--sombra-x) var(--sombra-y) var(--sombra-desfoque) var(--sombra-espalhamento)
